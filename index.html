@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cours d'informatique en ligne : formations gratuites, pratiques et accessibles à tous (Windows, Word, Excel, PowerPoint, Web et Cybersécurité).">
+  <title>Cours d'informatique en ligne | Formation Pratique & Gratuite</title>
+
+  <!-- Polices Google Fonts Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuration de la palette et des polices -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#060B19',
+              900: '#0B132B',
+              800: '#162244',
+              700: '#23325C',
+            },
+            electric: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              500: '#3B82F6',
+              600: '#2563EB',
+              700: '#1D4ED8',
+            },
+            offwhite: '#F8FAFC',
+            slateink: '#1E293B',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-offwhite text-slateink font-sans antialiased selection:bg-electric-600 selection:text-white">
+
+  <!-- =====================================================================
+       1. BARRE DE NAVIGATION STICKY
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-navy-800 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo & Nom du site -->
+        <a href="#accueil" class="flex items-center gap-3 group min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-electric-600 flex items-center justify-center shadow-lg shadow-electric-600/30 group-hover:bg-electric-500 transition-colors shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white block truncate">
+              Cours d'informatique <span class="text-electric-500">en ligne</span>
+            </span>
+            <span class="text-[11px] text-slate-400 block -mt-0.5">Formation Pratique & Gratuite</span>
+          </div>
+        </a>
+
+        <!-- Liens rapides Desktop -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#accueil" class="hover:text-white transition-colors">Accueil</a>
+          <a href="#catalogue" class="hover:text-white transition-colors">Catalogue des cours</a>
+          <a href="#apropos" class="hover:text-white transition-colors">À propos</a>
+          <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <!-- Bouton d'action rapide & Menu Hamburger Mobile -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="https://wa.me/2290144623864" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl transition-all shadow-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+
+          <button id="mobile-menu-btn" aria-label="Ouvrir le menu de navigation" class="md:hidden p-3 rounded-xl text-slate-200 hover:text-white hover:bg-navy-800 transition-colors">
+            <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Déroulant -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-navy-800 px-4 pt-3 pb-5 space-y-1.5">
+      <a href="#accueil" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-white">Accueil</a>
+      <a href="#catalogue" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-white">Catalogue des cours</a>
+      <a href="#apropos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-white">À propos</a>
+      <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-white">Contact</a>
+      <div class="pt-2">
+        <a href="https://wa.me/2290144623864" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm">
+          <span>Discuter sur WhatsApp (+229 01 44 62 38 64)</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. SECTION HÉRO
+       ===================================================================== -->
+  <section id="accueil" class="relative overflow-hidden bg-navy-900 text-white pt-12 pb-16 sm:pt-20 sm:pb-24">
+    <!-- Halos lumineux décoratifs -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-80 sm:w-96 h-80 sm:h-96 rounded-full bg-electric-600/20 blur-3xl"></div>
+      <div class="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-blue-400/10 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Texte principal -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800 border border-navy-700 text-electric-100 text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-electric-500 animate-pulse"></span>
+            100% Gratuit • Accessible sur Mobile & Ordinateur
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.15]">
+            Maîtrisez l'informatique <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-electric-500">pas à pas</span>, gratuitement et à votre rythme
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+            Apprenez les bases essentielles de l'ordinateur, la bureautique professionnelle (Word, Excel, PowerPoint), la navigation Web efficace et la sécurité numérique avec des leçons claires, des exercices guidés et des quiz interactifs.
+          </p>
+
+          <!-- Boutons CTA -->
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+            <a href="#catalogue" class="inline-flex items-center justify-center gap-2 bg-electric-600 hover:bg-electric-500 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-electric-600/30 transition-all text-sm sm:text-base">
+              <span>Découvrir les 6 modules</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+
+            <a href="https://wa.me/2290144623864" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-navy-800 hover:bg-navy-700 text-white border border-navy-700 font-semibold px-6 py-3.5 rounded-xl transition-all text-sm sm:text-base">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span>Poser une question sur WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Carte Indicateur Global de Progression -->
+        <div class="lg:col-span-5">
+          <div class="bg-navy-800/90 border border-navy-700 rounded-2xl p-6 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-navy-700 pb-4">
+              <div>
+                <h2 class="font-display font-bold text-base sm:text-lg text-white">Votre tableau de bord</h2>
+                <p class="text-xs text-slate-400">Sauvegarde automatique sur votre appareil</p>
+              </div>
+              <span id="hero-badge-status" class="px-3 py-1 rounded-full bg-electric-600/20 text-electric-100 text-xs font-semibold">
+                En cours
+              </span>
+            </div>
+
+            <!-- Barre de progression -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-300 font-medium">Progression globale</span>
+                <span id="hero-progress-percent" class="font-bold text-white">0%</span>
+              </div>
+              <div class="w-full h-3 bg-navy-950 rounded-full overflow-hidden p-0.5 border border-navy-700/70">
+                <div id="hero-progress-bar" class="h-full bg-gradient-to-r from-electric-600 to-blue-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p class="text-xs text-slate-400">
+                <strong id="hero-completed-count" class="text-white">0</strong> module(s) terminé(s) sur <strong id="hero-total-count" class="text-white">6</strong>
+              </p>
+            </div>
+
+            <!-- Accès direct au prochain module non terminé -->
+            <div class="p-4 rounded-xl bg-navy-900/90 border border-navy-700/80 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <span class="text-[11px] uppercase tracking-wider text-electric-500 font-bold">Prochaine étape</span>
+                <p id="next-course-title" class="text-sm font-semibold text-white truncate mt-0.5">
+                  Initiation à Windows & Gestion des fichiers
+                </p>
+              </div>
+              <button id="next-course-btn" onclick="openNextUnfinishedCourse()" class="px-3.5 py-2 rounded-xl bg-electric-600 hover:bg-electric-500 text-white text-xs font-bold shrink-0 transition-colors">
+                Ouvrir
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. CATALOGUE DES 6 MODULES D'INFORMATIQUE
+       ===================================================================== -->
+  <main id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <!-- En-tête & Recherche -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+      <div>
+        <span class="text-electric-600 font-bold text-xs sm:text-sm uppercase tracking-wider">Programme complet</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-navy-900 mt-1">Catalogue des cours</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+          Sélectionnez un module pour lire la leçon complète, réaliser l'exercice pratique, télécharger votre fiche mémo et passer le mini-quiz.
+        </p>
+      </div>
+
+      <!-- Barre de recherche en temps réel -->
+      <div class="relative w-full md:w-80">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Rechercher (ex: Excel, Word, sécurité...)"
+          aria-label="Rechercher un module de cours"
+          class="w-full pl-11 pr-4 py-3 bg-white border border-slate-300 rounded-xl text-sm text-slateink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-electric-600 focus:border-transparent shadow-sm"
+        >
+        <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Filtres par catégorie -->
+    <div class="flex flex-wrap gap-2.5 mb-8" id="category-filters" role="tablist" aria-label="Filtrer les cours par catégorie">
+      <button data-category="Tous" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-navy-900 text-white shadow-sm">
+        Tous (6)
+      </button>
+      <button data-category="Bureautique" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slateink border border-slate-200 hover:border-electric-600 hover:text-electric-600">
+        Bureautique
+      </button>
+      <button data-category="Système & Web" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slateink border border-slate-200 hover:border-electric-600 hover:text-electric-600">
+        Système & Web
+      </button>
+      <button data-category="Sécurité" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slateink border border-slate-200 hover:border-electric-600 hover:text-electric-600">
+        Sécurité
+      </button>
+    </div>
+
+    <!-- Grille des cartes de modules -->
+    <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Généré dynamiquement en JavaScript -->
+    </div>
+
+    <!-- État vide si aucun résultat -->
+    <div id="empty-state" class="hidden text-center py-14 px-4 bg-white rounded-2xl border border-slate-200 shadow-sm">
+      <div class="w-12 h-12 rounded-full bg-electric-50 text-electric-600 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+      <h3 class="font-display font-bold text-lg text-navy-900">Aucun module ne correspond à votre recherche</h3>
+      <p class="text-sm text-slate-500 mt-1">Essayez avec un autre mot-clé ou affichez tous les modules.</p>
+      <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-electric-600 hover:bg-electric-500 text-white text-sm font-semibold transition-colors">
+        Réinitialiser les filtres
+      </button>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       5. SECTION À PROPOS & ACCOMPAGNEMENT
+       ===================================================================== -->
+  <section id="apropos" class="bg-white border-y border-slate-200 py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <span class="inline-block px-3 py-1 rounded-full bg-electric-50 text-electric-600 text-xs font-bold uppercase tracking-wider">
+            À propos & Accompagnement
+          </span>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-navy-900 leading-tight">
+            Une pédagogie pratique, pensée pour réussir dès le premier jour
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            <strong>Cours d'informatique en ligne</strong> a été créé avec une conviction simple : l'outil informatique ne doit plus être un obstacle pour vos études, votre recherche d'emploi ou votre activité professionnelle.
+          </p>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Chaque module va droit au but avec des explications claires en français, des cas concrets de bureau et un accompagnement direct sur WhatsApp ou par e-mail si vous avez besoin d'aide sur un exercice.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-offwhite border border-slate-200/80 space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-electric-600 text-white flex items-center justify-center font-bold">01</div>
+            <h3 class="font-display font-bold text-navy-900 text-base">Apprentissage progressif</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Des bases de Windows jusqu'aux formules Excel et la cybersécurité, étape par étape.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-offwhite border border-slate-200/80 space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-electric-600 text-white flex items-center justify-center font-bold">02</div>
+            <h3 class="font-display font-bold text-navy-900 text-base">Exercices pratiques</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Chaque leçon inclut une mise en situation concrète à reproduire sur votre ordinateur.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-offwhite border border-slate-200/80 space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-electric-600 text-white flex items-center justify-center font-bold">03</div>
+            <h3 class="font-display font-bold text-navy-900 text-base">Fiches récapitulatives</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Téléchargez gratuitement le résumé de chaque cours pour le conserver hors ligne.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-offwhite border border-slate-200/80 space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-electric-600 text-white flex items-center justify-center font-bold">04</div>
+            <h3 class="font-display font-bold text-navy-900 text-base">Support humain direct</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Un blocage ? Écrivez directement au formateur sur WhatsApp ou par e-mail.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. SECTION CONTACT & PIED DE PAGE
+       ===================================================================== -->
+  <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <div class="bg-navy-900 rounded-3xl overflow-hidden shadow-xl text-white grid grid-cols-1 lg:grid-cols-12">
+      <!-- Coordonnées directes -->
+      <div class="lg:col-span-5 p-7 sm:p-10 bg-gradient-to-br from-navy-900 to-navy-800 flex flex-col justify-between space-y-8">
+        <div class="space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-electric-600/20 text-electric-100 text-xs font-bold uppercase tracking-wider">
+            Contact & Support
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold">Besoin d'aide ou d'un cours personnalisé ?</h2>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Contactez-moi directement pour poser vos questions sur les leçons, demander un exercice corrigé ou proposer un nouveau sujet de formation.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Lien direct WhatsApp -->
+          <a href="https://wa.me/2290144623864" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-navy-950/70 border border-navy-700 hover:border-emerald-500 transition-colors group">
+            <div class="w-11 h-11 rounded-xl bg-emerald-600/20 text-emerald-400 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <span class="text-xs text-slate-400 block">WhatsApp Direct</span>
+              <span class="text-sm sm:text-base font-bold text-white block truncate">+229 01 44 62 38 64</span>
+            </div>
+          </a>
+
+          <!-- Lien direct Email -->
+          <a href="mailto:p69570156@gmail.com" class="flex items-center gap-4 p-4 rounded-2xl bg-navy-950/70 border border-navy-700 hover:border-electric-500 transition-colors group">
+            <div class="w-11 h-11 rounded-xl bg-electric-600/20 text-electric-400 flex items-center justify-center shrink-0 group-hover:bg-electric-600 group-hover:text-white transition-colors">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <span class="text-xs text-slate-400 block">Adresse E-mail</span>
+              <span class="text-sm sm:text-base font-bold text-white block truncate">p69570156@gmail.com</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Formulaire rapide préparant un message vers WhatsApp ou Email -->
+      <div class="lg:col-span-7 p-7 sm:p-10 bg-navy-800/40 border-t lg:border-t-0 lg:border-l border-navy-700">
+        <h3 class="font-display text-xl font-bold mb-1">Envoyer un message rapide</h3>
+        <p class="text-slate-400 text-xs sm:text-sm mb-6">Remplissez ce formulaire pour préparer et envoyer instantanément votre message via WhatsApp ou votre messagerie e-mail.</p>
+
+        <form id="quick-contact-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="sender-name" class="block text-xs font-semibold text-slate-300 mb-1.5">Votre nom</label>
+              <input type="text" id="sender-name" required placeholder="Ex: Jean Kouassi" class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-navy-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-electric-500">
+            </div>
+            <div>
+              <label for="sender-topic" class="block text-xs font-semibold text-slate-300 mb-1.5">Sujet / Module concerné</label>
+              <select id="sender-topic" class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-navy-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-electric-500">
+                <option value="Question générale">Question générale</option>
+                <option value="Module 1 : Windows & Fichiers">Module 1 : Windows & Fichiers</option>
+                <option value="Module 2 : Microsoft Word">Module 2 : Microsoft Word</option>
+                <option value="Module 3 : Microsoft Excel">Module 3 : Microsoft Excel</option>
+                <option value="Module 4 : Microsoft PowerPoint">Module 4 : Microsoft PowerPoint</option>
+                <option value="Module 5 : Navigation Web & E-mails">Module 5 : Navigation Web & E-mails</option>
+                <option value="Module 6 : Sécurité informatique">Module 6 : Sécurité informatique</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="sender-message" class="block text-xs font-semibold text-slate-300 mb-1.5">Votre message</label>
+            <textarea id="sender-message" rows="3" required placeholder="Bonjour, j'aimerais avoir des précisions sur..." class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-navy-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-electric-500"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <button type="button" onclick="sendPreparedMessage('whatsapp')" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20">
+              <span>Envoyer via WhatsApp</span>
+            </button>
+            <button type="button" onclick="sendPreparedMessage('email')" class="w-full py-3.5 px-5 rounded-xl bg-electric-600 hover:bg-electric-500 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-electric-600/20">
+              <span>Envoyer par E-mail</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pied de page -->
+  <footer class="bg-navy-950 text-slate-400 py-10 border-t border-navy-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="text-center sm:text-left">
+        <span class="font-display font-bold text-white">Cours d'informatique <span class="text-electric-500">en ligne</span></span>
+        <span class="block sm:inline sm:ml-2 text-slate-500">© 2026 • Tous droits réservés</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
+        <a href="https://wa.me/2290144623864" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+          WhatsApp : +229 01 44 62 38 64
+        </a>
+        <span class="text-slate-700">|</span>
+        <a href="mailto:p69570156@gmail.com" class="hover:text-white transition-colors">
+          p69570156@gmail.com
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       4. LECTEUR DE LEÇON INTERACTIF (MODAL)
+       ===================================================================== -->
+  <div id="lesson-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-course-title">
+    <!-- Arrière-plan flouté -->
+    <div class="fixed inset-0 bg-navy-950/80 backdrop-blur-sm transition-opacity" onclick="closeLessonModal()"></div>
+
+    <div class="flex min-h-full items-center justify-center p-2.5 sm:p-6">
+      <div class="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 my-3">
+        
+        <!-- En-tête du modal -->
+        <div class="bg-navy-900 text-white px-5 py-4 sm:px-6 sm:py-5 flex items-start justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="modal-category" class="px-2.5 py-0.5 rounded-md bg-electric-600 text-white text-xs font-bold">Catégorie</span>
+              <span id="modal-level" class="px-2.5 py-0.5 rounded-md bg-navy-800 text-slate-300 text-xs font-medium">Niveau</span>
+              <span id="modal-duration" class="text-xs text-slate-400">Durée</span>
+            </div>
+            <h3 id="modal-course-title" class="font-display text-lg sm:text-2xl font-extrabold text-white leading-snug">
+              Titre du module
+            </h3>
+          </div>
+
+          <button onclick="closeLessonModal()" aria-label="Fermer la fenêtre du cours" class="p-2.5 rounded-xl bg-navy-800 text-slate-300 hover:text-white hover:bg-navy-700 transition-colors shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Onglets : Cours & Pratique / Mini-Quiz -->
+        <div class="bg-electric-50/70 px-5 sm:px-6 border-b border-slate-200 flex gap-6 text-sm font-bold overflow-x-auto">
+          <button id="tab-lesson-btn" onclick="switchLessonTab('lesson')" class="py-3.5 border-b-2 border-electric-600 text-electric-600 whitespace-nowrap">
+            1. Cours & Pratique
+          </button>
+          <button id="tab-quiz-btn" onclick="switchLessonTab('quiz')" class="py-3.5 border-b-2 border-transparent text-slate-600 hover:text-navy-900 whitespace-nowrap">
+            2. Mini-Quiz (3 questions)
+          </button>
+        </div>
+
+        <!-- Contenu défilant -->
+        <div class="p-5 sm:p-8 max-h-[75vh] overflow-y-auto">
+          
+          <!-- ONGLET 1 : COURS & PRATIQUE -->
+          <div id="panel-lesson" class="space-y-6">
+            <!-- Objectifs pédagogiques -->
+            <div class="p-4 sm:p-5 rounded-xl bg-electric-50 border border-electric-100">
+              <h4 class="font-display text-xs sm:text-sm font-extrabold text-navy-900 uppercase tracking-wider mb-2">
+                Objectifs pédagogiques
+              </h4>
+              <ul id="modal-objectives" class="space-y-1.5 text-sm text-slateink list-disc list-inside">
+                <!-- Injecté en JS -->
+              </ul>
+            </div>
+
+            <!-- Contenu structuré du cours -->
+            <div id="modal-sections" class="space-y-4">
+              <!-- Injecté en JS -->
+            </div>
+
+            <!-- Exercice pratique guidé -->
+            <div class="p-5 rounded-2xl bg-navy-900 text-white space-y-2">
+              <div class="flex items-center gap-2 text-electric-400 font-bold text-sm">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+                <span>Exercice pratique guidé</span>
+              </div>
+              <p id="modal-exercise" class="text-sm text-slate-300 leading-relaxed"></p>
+            </div>
+
+            <!-- Actions du bas : Télécharger fiche + Marquer terminé -->
+            <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <button onclick="downloadSummarySheet()" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-semibold text-sm transition-colors">
+                <svg class="w-5 h-5 text-electric-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span>Télécharger la fiche récapitulative</span>
+              </button>
+
+              <button id="mark-complete-btn" onclick="toggleCourseCompletion()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-electric-600 hover:bg-electric-500 text-white font-semibold text-sm transition-colors shadow-md">
+                <span>Marquer ce module comme terminé</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ONGLET 2 : MINI-QUIZ (3 QUESTIONS) -->
+          <div id="panel-quiz" class="hidden space-y-6">
+            <div>
+              <h4 class="font-display text-lg font-extrabold text-navy-900">Évaluez vos acquis</h4>
+              <p class="text-sm text-slate-600">Répondez aux 3 questions ci-dessous puis cliquez sur « Corriger le quiz ».</p>
+            </div>
+
+            <div id="quiz-container" class="space-y-4">
+              <!-- Questions injectées en JS -->
+            </div>
+
+            <!-- Zone d'affichage du score et de la correction -->
+            <div id="quiz-feedback" class="hidden p-4 rounded-xl border text-sm"></div>
+
+            <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <button onclick="switchLessonTab('lesson')" class="px-4 py-3 rounded-xl border border-slate-300 text-slateink hover:bg-slate-50 font-semibold text-sm">
+                ← Retour au cours
+              </button>
+              <button onclick="gradeQuiz()" class="px-6 py-3 rounded-xl bg-electric-600 hover:bg-electric-500 text-white font-semibold text-sm shadow-md">
+                Corriger le quiz
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       NOTIFICATION VISUELLE TOAST
+       ===================================================================== -->
+  <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 transform translate-y-28 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-navy-900 text-white px-4 py-3.5 rounded-2xl shadow-2xl border border-navy-700 flex items-center gap-3 sm:max-w-sm ml-auto">
+      <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <p id="toast-title" class="text-sm font-bold truncate">Notification</p>
+        <p id="toast-msg" class="text-xs text-slate-300">Action effectuée.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LOGIQUE JAVASCRIPT COMPLÈTE
+       ===================================================================== -->
+  <script>
+    // Catalogue complet des 6 modules
+    const modulesData = [
+      {
+        id: 'mod-1-windows',
+        number: 'Module 1',
+        title: 'Initiation à Windows & Gestion des fichiers',
+        category: 'Système & Web',
+        level: 'Débutant',
+        duration: '45 min',
+        description: 'Découvrez l’interface de Windows, maîtrisez le clavier et la souris, et apprenez à classer vos dossiers et fichiers sans jamais les perdre.',
+        objectives: [
+          'Comprendre le rôle du Bureau, de la barre des tâches et du menu Démarrer.',
+          'Créer, renommer, déplacer et supprimer des dossiers dans l’Explorateur de fichiers.',
+          'Utiliser les raccourcis clavier essentiels (Ctrl+C, Ctrl+V, Ctrl+Z).'
+        ],
+        sections: [
+          {
+            heading: '1. L’espace de travail Windows',
+            body: 'Dès l’allumage, vous arrivez sur le Bureau. En bas se trouve la barre des tâches avec le bouton Démarrer à gauche (pour ouvrir vos logiciels) et l’horloge/Wi-Fi à droite. Un fichier est un document unique (texte, image, vidéo), tandis qu’un dossier est une chemise qui regroupe plusieurs fichiers.'
+          },
+          {
+            heading: '2. Organiser ses documents proprement',
+            body: 'Ouvrez l’Explorateur de fichiers (icône dossier jaune). Créez un dossier principal par grand thème (ex: « Travail », « Études », « Personnel ») et évitez d’enregistrer tous vos fichiers en vrac sur le Bureau.'
+          },
+          {
+            heading: '3. Les 4 raccourcis clavier à connaître par cœur',
+            body: 'Ctrl + C : Copier l’élément sélectionné. Ctrl + X : Couper (déplacer). Ctrl + V : Coller à l’endroit souhaité. Ctrl + Z : Annuler immédiatement la dernière action.'
+          }
+        ],
+        exercise: 'Ouvrez l’Explorateur de fichiers dans « Documents », créez un dossier nommé « Cours_Informatique », puis créez à l’intérieur deux sous-dossiers : « Mes_Exercices » et « Fiches_Memo ».',
+        quiz: [
+          {
+            question: 'Quel outil permet de parcourir et classer ses dossiers sous Windows ?',
+            options: ['L’Explorateur de fichiers', 'La Calculatrice', 'Le Lecteur Windows Media'],
+            correct: 0
+          },
+          {
+            question: 'Quel raccourci clavier permet d’annuler une fausse manipulation ?',
+            options: ['Ctrl + V', 'Ctrl + Z', 'Ctrl + S'],
+            correct: 1
+          },
+          {
+            question: 'Quelle est la différence entre un fichier et un dossier ?',
+            options: ['Aucune différence', 'Un dossier sert à ranger et organiser plusieurs fichiers', 'Un fichier est toujours plus grand qu’un dossier'],
+            correct: 1
+          }
+        ]
+      },
+      {
+        id: 'mod-2-word',
+        number: 'Module 2',
+        title: 'Microsoft Word — Traitement de texte professionnel',
+        category: 'Bureautique',
+        level: 'Débutant',
+        duration: '1h 15',
+        description: 'Rédigez des lettres administratives, CV et rapports impeccables grâce aux styles de titres, sauts de page, tableaux et export PDF.',
+        objectives: [
+          'Mettre en forme les paragraphes (alignement justifié, interligne, listes à puces).',
+          'Structurer un document long avec les styles Titre 1 et Titre 2.',
+          'Insérer un saut de page propre et enregistrer le document en PDF.'
+        ],
+        sections: [
+          {
+            heading: '1. La mise en forme soignée du texte',
+            body: 'Dans l’onglet Accueil, choisissez une police lisible (Calibri, Arial ou Segoe UI, taille 11 ou 12). Utilisez l’alignement « Justifier » pour obtenir des bords bien droits à gauche et à droite sur vos rapports.'
+          },
+          {
+            heading: '2. Sauts de page et Styles de titres',
+            body: 'Ne tapez jamais 15 fois sur la touche Entrée pour passer à la page suivante : appuyez sur Ctrl + Entrée pour insérer un saut de page net. Appliquez les styles « Titre 1 » et « Titre 2 » pour pouvoir générer un sommaire automatique dans l’onglet Références.'
+          },
+          {
+            heading: '3. Exporter en PDF avant l’envoi',
+            body: 'Avant d’envoyer un CV ou un rapport par e-mail ou WhatsApp, cliquez sur Fichier > Exporter > Créer un document PDF. Cela garantit que votre mise en page ne bougera sur aucun appareil.'
+          }
+        ],
+        exercise: 'Créez un document Word comportant un titre centré en gras, un saut de page (Ctrl+Entrée), deux paragraphes justifiés sous un « Titre 1 », puis exportez le fichier au format PDF.',
+        quiz: [
+          {
+            question: 'Quel raccourci insère un saut de page propre dans Word ?',
+            options: ['Ctrl + Entrée', 'Ctrl + A', 'Alt + Tab'],
+            correct: 0
+          },
+          {
+            question: 'Pourquoi faut-il utiliser les styles « Titre 1 » et « Titre 2 » ?',
+            options: ['Pour changer la couleur de l’écran', 'Pour structurer le document et créer une table des matières automatique', 'Pour compter les mots'],
+            correct: 1
+          },
+          {
+            question: 'Quel format garantit que la mise en page reste identique lors d’un envoi ?',
+            options: ['Le format .TXT', 'Le format .PDF', 'Le format .MP3'],
+            correct: 1
+          }
+        ]
+      },
+      {
+        id: 'mod-3-excel',
+        number: 'Module 3',
+        title: 'Microsoft Excel — Tableaux, formules et graphiques',
+        category: 'Bureautique',
+        level: 'Intermédiaire',
+        duration: '1h 30',
+        description: 'Automatisez vos calculs de budget, factures et suivis de notes grâce aux fonctions SOMME, MOYENNE, SI et aux graphiques dynamiques.',
+        objectives: [
+          'Comprendre les coordonnées d’une cellule (ex: B4) et la mise en forme monétaire.',
+          'Écrire des formules de calcul dynamiques commençant par =.',
+          'Transformer un tableau de chiffres en graphique clair.'
+        ],
+        sections: [
+          {
+            heading: '1. Cellules et règle d’or du signe =',
+            body: 'Une feuille Excel est composée de colonnes (A, B, C...) et de lignes (1, 2, 3...). L’intersection forme une cellule (ex: C5). Toute formule de calcul doit obligatoirement commencer par le signe égal (=).'
+          },
+          {
+            heading: '2. Les fonctions indispensables : SOMME, MOYENNE et SI',
+            body: 'Pour additionner de B2 à B8 : =SOMME(B2:B8). Pour calculer une moyenne : =MOYENNE(B2:B8). Pour afficher un résultat conditionnel : =SI(C2>=10; "Validé"; "À revoir").'
+          },
+          {
+            heading: '3. Illustrer ses données avec un graphique',
+            body: 'Sélectionnez vos libellés et vos valeurs, ouvrez l’onglet Insertion et choisissez un Histogramme (pour comparer) ou un Secteur / Camembert (pour montrer des proportions).'
+          }
+        ],
+        exercise: 'Créez un tableau « Budget Mensuel » avec 5 dépenses en colonne B (B2 à B6). En B7, écrivez =SOMME(B2:B6) pour calculer le total automatiquement, puis insérez un graphique en secteurs.',
+        quiz: [
+          {
+            question: 'Par quel symbole commence toujours une formule dans Excel ?',
+            options: ['=', '+', '*'],
+            correct: 0
+          },
+          {
+            question: 'Quelle formule permet d’additionner toutes les cellules de A1 à A10 ?',
+            options: ['=ADDITION(A1:A10)', '=SOMME(A1:A10)', '=TOTAL(A1-A10)'],
+            correct: 1
+          },
+          {
+            question: 'Que renvoie =SI(15>=10; "Admis"; "Ajourné") ?',
+            options: ['Ajourné', 'Admis', 'Erreur'],
+            correct: 1
+          }
+        ]
+      },
+      {
+        id: 'mod-4-powerpoint',
+        number: 'Module 4',
+        title: 'Microsoft PowerPoint — Présentations percutantes',
+        category: 'Bureautique',
+        level: 'Débutant',
+        duration: '50 min',
+        description: 'Concevez des diapositives visuelles, aérées et professionnelles pour vos exposés, soutenances et réunions.',
+        objectives: [
+          'Structurer une présentation autour d’une idée claire par diapositive.',
+          'Choisir des polices lisibles et harmoniser les couleurs.',
+          'Lancer et piloter le diaporama en mode plein écran.'
+        ],
+        sections: [
+          {
+            heading: '1. La règle de simplicité visuelle',
+            body: 'Une diapositive est un support visuel, pas une page de livre. Limitez-vous à 3 ou 4 points courts par slide, avec une taille de texte d’au moins 24 points pour être lisible depuis le fond d’une salle.'
+          },
+          {
+            heading: '2. Alignement et harmonie des couleurs',
+            body: 'Conservez la même charte graphique du début à la fin (1 couleur dominante, 1 couleur d’accentuation sur fond clair). Utilisez les repères d’alignement rouges pour centrer proprement vos titres et images.'
+          },
+          {
+            heading: '3. Présenter avec assurance',
+            body: 'Appuyez sur la touche F5 pour démarrer le diaporama depuis la première diapositive, et utilisez les flèches du clavier pour avancer ou revenir en arrière.'
+          }
+        ],
+        exercise: 'Réalisez une présentation de 4 diapositives sur le thème de votre choix : Diapo 1 (Titre et sous-titre), Diapo 2 (3 points clés), Diapo 3 (Un schéma ou tableau simple), Diapo 4 (Conclusion).',
+        quiz: [
+          {
+            question: 'Quelle est la meilleure pratique pour le texte d’une diapositive PowerPoint ?',
+            options: ['Écrire de longs paragraphes complets', 'Mettre des mots-clés courts et aérés', 'Utiliser une police de taille 10'],
+            correct: 1
+          },
+          {
+            question: 'Quelle touche lance le diaporama en plein écran depuis le début ?',
+            options: ['F5', 'Echap', 'Suppr'],
+            correct: 0
+          },
+          {
+            question: 'Combien de couleurs principales est-il conseillé d’utiliser pour garder un rendu pro ?',
+            options: ['2 à 3 couleurs harmonieuses', '12 couleurs différentes par page', 'Uniquement du jaune sur blanc'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: 'mod-5-web-email',
+        number: 'Module 5',
+        title: 'Navigation Web, Recherche efficace & E-mails',
+        category: 'Système & Web',
+        level: 'Débutant',
+        duration: '40 min',
+        description: 'Trouvez rapidement des informations fiables sur Google, gérez vos onglets et rédigez des courriers électroniques professionnels.',
+        objectives: [
+          'Distinguer navigateur web et moteur de recherche.',
+          'Utiliser les guillemets et filtres Google pour trouver des fichiers précis.',
+          'Rédiger un e-mail clair avec objet, pièce jointe et copie cachée (CCI).'
+        ],
+        sections: [
+          {
+            heading: '1. Navigateur vs Moteur de recherche',
+            body: 'Le navigateur est l’application installée sur votre appareil (Google Chrome, Edge, Firefox). Le moteur de recherche (Google, Bing) est le site web qui explore Internet pour répondre à vos questions.'
+          },
+          {
+            heading: '2. Rechercher comme un pro sur Google',
+            body: 'Mettez une expression entre guillemets (ex: "modèle lettre motivation") pour chercher les mots exacts dans cet ordre. Ajoutez filetype:pdf pour trouver directement des documents PDF.'
+          },
+          {
+            heading: '3. Les bonnes règles de l’e-mail professionnel',
+            body: 'Indiquez toujours un Objet précis, commencez par une formule de salutation, annoncez la pièce jointe dans le texte et utilisez le champ CCI (Copie Carbone Invisible) lorsque vous écrivez à un groupe.'
+          }
+        ],
+        exercise: 'Ouvrez Google Chrome, effectuez une recherche avec des guillemets et filetype:pdf sur un cours d’informatique, puis ajoutez la page trouvée à vos Favoris avec Ctrl + D.',
+        quiz: [
+          {
+            question: 'Lequel de ces éléments est un navigateur web ?',
+            options: ['Google Chrome', 'Microsoft Excel', 'Windows 11'],
+            correct: 0
+          },
+          {
+            question: 'À quoi sert le champ CCI lors de l’envoi d’un e-mail ?',
+            options: ['À mettre le texte en gras', 'À masquer les adresses e-mail des destinataires entre eux', 'À supprimer le message après lecture'],
+            correct: 1
+          },
+          {
+            question: 'Comment chercher uniquement des fichiers PDF sur Google ?',
+            options: ['Ajouter filetype:pdf à sa recherche', 'Écrire le mot PDF en majuscules 3 fois', 'Appuyer sur F1'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: 'mod-6-securite',
+        number: 'Module 6',
+        title: 'Sécurité informatique & Protection des données',
+        category: 'Sécurité',
+        level: 'Essentiel',
+        duration: '55 min',
+        description: 'Protégez vos comptes contre le piratage, reconnaissez les tentatives d’arnaque (phishing) et sauvegardez vos fichiers précieux.',
+        objectives: [
+          'Identifier un message frauduleux (hameçonnage / phishing) avant de cliquer.',
+          'Construire des mots de passe robustes et activer la double authentification (2FA).',
+          'Mettre en place une sauvegarde régulière de ses données importantes.'
+        ],
+        sections: [
+          {
+            heading: '1. Déjouer le Phishing (Hameçonnage)',
+            body: 'Les pirates envoient de faux e-mails ou SMS imitant une banque, un opérateur mobile ou un réseau social en créant un sentiment d’urgence (« Votre compte va être bloqué »). Ne cliquez jamais sur un lien suspect et vérifiez toujours l’adresse réelle de l’expéditeur.'
+          },
+          {
+            heading: '2. Mots de passe forts & Double authentification (2FA)',
+            body: 'Utilisez un mot de passe différent pour chaque compte important, d’au moins 12 caractères mélangeant majuscules, minuscules, chiffres et symboles. Activez la validation en deux étapes (2FA) sur Gmail et WhatsApp.'
+          },
+          {
+            heading: '3. La règle de sauvegarde 3-2-1',
+            body: 'Un ordinateur ou un téléphone peut tomber en panne ou être perdu. Conservez toujours une copie de vos documents importants sur un support externe (clé USB / disque dur) et sur un espace Cloud sécurisé (Google Drive).'
+          }
+        ],
+        exercise: 'Vérifiez que la vérification en deux étapes est activée sur votre compte Google (p69570156@gmail.com) et sur votre application WhatsApp, puis sauvegardez vos fichiers importants sur Google Drive.',
+        quiz: [
+          {
+            question: 'Quel est l’objectif d’une attaque par phishing (hameçonnage) ?',
+            options: ['Accélérer votre ordinateur', 'Vous tromper pour voler vos mots de passe ou informations bancaires', 'Nettoyer votre boîte mail'],
+            correct: 1
+          },
+          {
+            question: 'Quelle longueur minimale est recommandée pour un mot de passe sécurisé ?',
+            options: ['4 chiffres', '6 lettres simples', 'Au moins 12 caractères variés'],
+            correct: 2
+          },
+          {
+            question: 'Pourquoi activer la double authentification (2FA) ?',
+            options: ['Pour bloquer l’accès à votre compte même si quelqu’un découvre votre mot de passe', 'Pour ne plus avoir besoin de mot de passe', 'Pour augmenter la mémoire RAM'],
+            correct: 0
+          }
+        ]
+      }
+    ];
+
+    // État de l'application
+    let selectedCategory = 'Tous';
+    let searchTerm = '';
+    let currentModule = null;
+    let completedIds = JSON.parse(localStorage.getItem('cours_info_completed_v1') || '[]');
+
+    // Initialisation au chargement
+    document.addEventListener('DOMContentLoaded', () => {
+      renderModules();
+      updateProgressUI();
+      bindEvents();
+    });
+
+    // Liaison des événements
+    function bindEvents() {
+      // Menu mobile hamburger
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Filtres par catégorie
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+            b.classList.add('bg-white', 'text-slateink', 'border', 'border-slate-200');
+          });
+          btn.classList.remove('bg-white', 'text-slateink', 'border', 'border-slate-200');
+          btn.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+
+          selectedCategory = btn.dataset.category;
+          renderModules();
+        });
+      });
+
+      // Recherche en temps réel
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchTerm = e.target.value.toLowerCase().trim();
+        renderModules();
+      });
+
+      // Fermeture du modal avec Échap
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLessonModal();
+      });
+    }
+
+    // Affichage de la grille des modules
+    function renderModules() {
+      const grid = document.getElementById('courses-grid');
+      const emptyState = document.getElementById('empty-state');
+
+      const filtered = modulesData.filter(mod => {
+        const matchCat = selectedCategory === 'Tous' || mod.category === selectedCategory;
+        const matchText = mod.title.toLowerCase().includes(searchTerm) ||
+                          mod.description.toLowerCase().includes(searchTerm) ||
+                          mod.category.toLowerCase().includes(searchTerm);
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(mod => {
+        const isDone = completedIds.includes(mod.id);
+        return `
+          <article class="group bg-white rounded-2xl border ${isDone ? 'border-emerald-300' : 'border-slate-200'} p-6 shadow-sm hover:shadow-xl hover:border-electric-500 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3.5">
+                <span class="px-3 py-1 rounded-lg bg-electric-50 text-electric-700 text-xs font-bold">
+                  ${mod.category}
+                </span>
+                ${isDone
+                  ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">
+                       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                       Terminé
+                     </span>`
+                  : `<span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">${mod.number} • ${mod.level}</span>`
+                }
+              </div>
+
+              <h3 class="font-display text-lg font-extrabold text-navy-900 group-hover:text-electric-600 transition-colors mb-2 leading-snug">
+                ${mod.title}
+              </h3>
+
+              <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                ${mod.description}
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                ${mod.duration}
+              </span>
+
+              <button onclick="openLessonModal('${mod.id}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-electric-50 group-hover:bg-electric-600 text-electric-700 group-hover:text-white text-xs sm:text-sm font-bold transition-colors">
+                <span>Suivre le cours</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Réinitialiser les filtres
+    function resetFilters() {
+      selectedCategory = 'Tous';
+      searchTerm = '';
+      document.getElementById('search-input').value = '';
+      document.querySelectorAll('.filter-btn').forEach((btn, index) => {
+        if (index === 0) {
+          btn.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-white', 'text-slateink', 'border', 'border-slate-200');
+        } else {
+          btn.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-white', 'text-slateink', 'border', 'border-slate-200');
+        }
+      });
+      renderModules();
+    }
+
+    // Ouvrir le lecteur de leçon
+    function openLessonModal(moduleId) {
+      currentModule = modulesData.find(m => m.id === moduleId);
+      if (!currentModule) return;
+
+      document.getElementById('modal-category').textContent = currentModule.category;
+      document.getElementById('modal-level').textContent = `${currentModule.number} • ${currentModule.level}`;
+      document.getElementById('modal-duration').textContent = `⏱ ${currentModule.duration}`;
+      document.getElementById('modal-course-title').textContent = currentModule.title;
+
+      // Objectifs
+      document.getElementById('modal-objectives').innerHTML = currentModule.objectives
+        .map(obj => `<li>${obj}</li>`).join('');
+
+      // Sections
+      document.getElementById('modal-sections').innerHTML = currentModule.sections
+        .map(sec => `
+          <div class="p-4 sm:p-5 rounded-xl bg-offwhite border border-slate-200/80">
+            <h4 class="font-display font-bold text-navy-900 text-base mb-1.5">${sec.heading}</h4>
+            <p class="text-sm text-slateink leading-relaxed">${sec.body}</p>
+          </div>
+        `).join('');
+
+      // Exercice
+      document.getElementById('modal-exercise').textContent = currentModule.exercise;
+
+      // Bouton Marquer terminé
+      updateCompleteButtonState();
+
+      // Préparer le Quiz
+      buildQuizHTML(currentModule);
+      switchLessonTab('lesson');
+
+      document.getElementById('lesson-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    // Fermer le lecteur de leçon
+    function closeLessonModal() {
+      document.getElementById('lesson-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // Changer d'onglet dans le lecteur
+    function switchLessonTab(tabName) {
+      const lessonBtn = document.getElementById('tab-lesson-btn');
+      const quizBtn = document.getElementById('tab-quiz-btn');
+      const lessonPanel = document.getElementById('panel-lesson');
+      const quizPanel = document.getElementById('panel-quiz');
+
+      if (tabName === 'lesson') {
+        lessonBtn.classList.add('border-electric-600', 'text-electric-600');
+        lessonBtn.classList.remove('border-transparent', 'text-slate-600');
+        quizBtn.classList.remove('border-electric-600', 'text-electric-600');
+        quizBtn.classList.add('border-transparent', 'text-slate-600');
+        lessonPanel.classList.remove('hidden');
+        quizPanel.classList.add('hidden');
+      } else {
+        quizBtn.classList.add('border-electric-600', 'text-electric-600');
+        quizBtn.classList.remove('border-transparent', 'text-slate-600');
+        lessonBtn.classList.remove('border-electric-600', 'text-electric-600');
+        lessonBtn.classList.add('border-transparent', 'text-slate-600');
+        quizPanel.classList.remove('hidden');
+        lessonPanel.classList.add('hidden');
+      }
+    }
+
+    // Mettre à jour le bouton "Marquer ce module comme terminé"
+    function updateCompleteButtonState() {
+      if (!currentModule) return;
+      const btn = document.getElementById('mark-complete-btn');
+      const isDone = completedIds.includes(currentModule.id);
+
+      if (isDone) {
+        btn.classList.remove('bg-electric-600', 'hover:bg-electric-500');
+        btn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+        btn.innerHTML = `
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+          <span>Module terminé ✓ (Annuler)</span>
+        `;
+      } else {
+        btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+        btn.classList.add('bg-electric-600', 'hover:bg-electric-500');
+        btn.innerHTML = `<span>Marquer ce module comme terminé</span>`;
+      }
+    }
+
+    // Basculer l'état terminé d'un module
+    function toggleCourseCompletion() {
+      if (!currentModule) return;
+      const idx = completedIds.indexOf(currentModule.id);
+
+      if (idx === -1) {
+        completedIds.push(currentModule.id);
+        showToast('Module validé !', `« ${currentModule.title} » est marqué comme terminé.`);
+      } else {
+        completedIds.splice(idx, 1);
+        showToast('Statut mis à jour', 'Le module a été remis en cours.');
+      }
+
+      localStorage.setItem('cours_info_completed_v1', JSON.stringify(completedIds));
+      updateCompleteButtonState();
+      updateProgressUI();
+      renderModules();
+    }
+
+    // Construire les 3 questions du quiz
+    function buildQuizHTML(mod) {
+      const container = document.getElementById('quiz-container');
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.add('hidden');
+
+      container.innerHTML = mod.quiz.map((q, qIdx) => `
+        <div class="p-4 rounded-xl bg-offwhite border border-slate-200 space-y-3" id="quiz-card-${qIdx}">
+          <p class="font-bold text-sm text-navy-900">${qIdx + 1}. ${q.question}</p>
+          <div class="space-y-2">
+            ${q.options.map((opt, oIdx) => `
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-electric-500 cursor-pointer transition-colors">
+                <input type="radio" name="q-${qIdx}" value="${oIdx}" class="w-4 h-4 text-electric-600 focus:ring-electric-500">
+                <span class="text-sm text-slateink">${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Corriger le quiz avec retour immédiat
+    function gradeQuiz() {
+      if (!currentModule) return;
+      let score = 0;
+      let missing = false;
+
+      currentModule.quiz.forEach((q, qIdx) => {
+        const chosen = document.querySelector(`input[name="q-${qIdx}"]:checked`);
+        const card = document.getElementById(`quiz-card-${qIdx}`);
+        card.classList.remove('border-emerald-400', 'border-rose-400');
+
+        if (!chosen) {
+          missing = true;
+        } else if (parseInt(chosen.value, 10) === q.correct) {
+          score++;
+          card.classList.add('border-emerald-400');
+        } else {
+          card.classList.add('border-rose-400');
+        }
+      });
+
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.remove('hidden', 'bg-amber-50', 'border-amber-200', 'text-amber-800', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'bg-blue-50', 'border-blue-200', 'text-blue-900');
+
+      if (missing) {
+        feedback.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-800');
+        feedback.innerHTML = '<strong>Attention :</strong> Merci de répondre aux 3 questions avant de corriger.';
+        return;
+      }
+
+      const total = currentModule.quiz.length;
+      if (score === total) {
+        feedback.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+        feedback.innerHTML = `<strong>Excellent travail ! Score : ${score}/${total}.</strong> Vous maîtrisez parfaitement ce module.`;
+        if (!completedIds.includes(currentModule.id)) {
+          completedIds.push(currentModule.id);
+          localStorage.setItem('cours_info_completed_v1', JSON.stringify(completedIds));
+          updateCompleteButtonState();
+          updateProgressUI();
+          renderModules();
+        }
+      } else {
+        feedback.classList.add('bg-blue-50', 'border-blue-200', 'text-blue-900');
+        feedback.innerHTML = `<strong>Votre score : ${score}/${total}.</strong> Les encadrés verts indiquent les bonnes réponses et les rouges celles à revoir.`;
+      }
+    }
+
+    // Télécharger la fiche récapitulative (.txt propre et structurée)
+    function downloadSummarySheet() {
+      if (!currentModule) return;
+
+      const lines = [
+        `COURS D'INFORMATIQUE EN LIGNE — FICHE RÉCAPITULATIVE`,
+        `============================================================`,
+        `${currentModule.number} : ${currentModule.title}`,
+        `Catégorie : ${currentModule.category} | Niveau : ${currentModule.level} | Durée : ${currentModule.duration}`,
+        `Contact formateur : WhatsApp +229 01 44 62 38 64 | Email : p69570156@gmail.com`,
+        ``,
+        `1. OBJECTIFS PÉDAGOGIQUES`,
+        ...currentModule.objectives.map(o => `  • ${o}`),
+        ``,
+        `2. L'ESSENTIEL DU COURS`,
+        ...currentModule.sections.map(s => `\n${s.heading}\n${s.body}`),
+        ``,
+        `3. EXERCICE PRATIQUE GUIDÉ`,
+        `${currentModule.exercise}`,
+        ``,
+        `============================================================`,
+        `Continuez votre formation sur : Cours d'informatique en ligne`
+      ].join('\n');
+
+      const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Fiche-${currentModule.id}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast('Fiche téléchargée', `Le résumé de « ${currentModule.number} » a été enregistré.`);
+    }
+
+    // Mise à jour de l'indicateur global de progression
+    function updateProgressUI() {
+      const total = modulesData.length;
+      const done = completedIds.length;
+      const pct = Math.round((done / total) * 100);
+
+      document.getElementById('hero-progress-percent').textContent = `${pct}%`;
+      document.getElementById('hero-progress-bar').style.width = `${pct}%`;
+      document.getElementById('hero-completed-count').textContent = done;
+      document.getElementById('hero-total-count').textContent = total;
+
+      const statusBadge = document.getElementById('hero-badge-status');
+      if (done === total) {
+        statusBadge.textContent = '100% Terminé 🏆';
+        statusBadge.className = 'px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold';
+      } else {
+        statusBadge.textContent = `${done}/${total} validés`;
+      }
+
+      const nextMod = modulesData.find(m => !completedIds.includes(m.id)) || modulesData[0];
+      document.getElementById('next-course-title').textContent = `${nextMod.number} : ${nextMod.title}`;
+      document.getElementById('next-course-btn').dataset.targetId = nextMod.id;
+    }
+
+    function openNextUnfinishedCourse() {
+      const targetId = document.getElementById('next-course-btn').dataset.targetId || modulesData[0].id;
+      openLessonModal(targetId);
+    }
+
+    // Préparation et envoi d'un message rapide vers WhatsApp ou Email
+    function sendPreparedMessage(channel) {
+      const name = document.getElementById('sender-name').value.trim();
+      const topic = document.getElementById('sender-topic').value;
+      const message = document.getElementById('sender-message').value.trim();
+
+      if (!name || !message) {
+        showToast('Champs incomplets', 'Veuillez indiquer votre nom et votre message.');
+        return;
+      }
+
+      const fullText = `Bonjour, je suis ${name}.\nSujet : ${topic}\n\nMessage :\n${message}\n\n(Envoyé depuis Cours d'informatique en ligne)`;
+
+      if (channel === 'whatsapp') {
+        const waUrl = `https://wa.me/2290144623864?text=${encodeURIComponent(fullText)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        showToast('Ouverture de WhatsApp', 'Votre message est prêt à être envoyé.');
+      } else {
+        const subject = `[Cours d'informatique en ligne] ${topic} - ${name}`;
+        const mailUrl = `mailto:p69570156@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullText)}`;
+        window.location.href = mailUrl;
+        showToast('Ouverture de la messagerie', 'Votre e-mail est prêt à être envoyé.');
+      }
+    }
+
+    // Notification visuelle non bloquante
+    let toastTimer;
+    function showToast(title, msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+
+      toast.classList.remove('translate-y-28', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-28', 'opacity-0');
+      }, 3800);
+    }
+  </script>
+</body>
+</html>
